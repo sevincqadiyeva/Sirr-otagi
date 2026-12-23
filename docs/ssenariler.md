@@ -2,7 +2,7 @@
 
 Format: **Given** (əvvəlki vəziyyət), **When** (hərəkət), **Then** (gözlənilən nəticə).
 
-Hər qayda üçün həm icazəli, həm qadağan hal var. Hər ssenari mərhələ 5-də ən azı bir testə çevriləcək.
+Hər qayda üçün həm icazəli, həm qadağan hal var. Hər ssenarinin testi `tests/unit/test_qaydalar.py` faylındadır, testin adında ssenarinin nömrəsi var (məsələn, `test_1_1_...`).
 
 Xəritə:
 
@@ -28,8 +28,8 @@ Bütün hallarda: qəbul edilən hərəkət gediş sayını 1 artırır, rədd e
 |---|---|---|---|---|
 | 2.1 | icazəli | oyunçu Kitabxanadadır, əlində mis açar var | Laboratoriyanın qapısını mis açarla açır | qapı açılır |
 | 2.2 | qadağan | oyunçu Laboratoriyadadır, əlində mis açar var | Çıxışın qapısını mis açarla açmaq istəyir | rədd edilir: açar uyğun deyil |
-| 2.3 | qadağan | oyunçu Kitabxanadadır, əlində açar yoxdur | Laboratoriyanın qapısını mis açarla açmaq istəyir | rədd edilir: açar oyunçuda yoxdur |
-| 2.4 | qadağan | oyunçu Girişdədir | Laboratoriyanın qapısını açmaq istəyir | rədd edilir: qapı bu otaqda deyil |
+| 2.3 | qadağan | oyunçu Kitabxanadadır, əlində açar yoxdur | Laboratoriyanın qapısını mis açarla açmaq istəyir | rədd edilir: bu açar oyunçuda yoxdur |
+| 2.4 | qadağan | oyunçu Girişdədir | Laboratoriyanın qapısını açmaq istəyir | rədd edilir: otaq qonşu deyil |
 | 2.5 | qadağan | qapı artıq açıqdır | həmin qapını açmaq istəyir | rədd edilir: qapı artıq açıqdır |
 
 ## Qayda 3. Əşya yalnız olduğun otaqdan və bir dəfə götürülür
