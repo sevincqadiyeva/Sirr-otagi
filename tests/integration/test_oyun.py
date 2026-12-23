@@ -81,3 +81,13 @@ def test_bitmis_oyunda_dord_hereketin_hec_biri_olmur(sessiya, oyun_id):
 def test_olmayan_oyun_tapilmir(sessiya):
     with pytest.raises(interfeys.OyunTapilmadi):
         interfeys.veziyyet(sessiya, -1)
+
+
+def test_gedis_loga_yazilir(sessiya, oyun_id, caplog):
+    caplog.set_level("INFO")
+
+    interfeys.kec(sessiya, oyun_id, "Kitabxana")
+
+    qeyd = caplog.records[-1]
+    assert qeyd.getMessage() == "gediş qəbul edildi"
+    assert qeyd.melumat == {"oyun_id": oyun_id, "gedis_sayi": 1, "status": "davam edir"}
