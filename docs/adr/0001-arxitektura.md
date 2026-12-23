@@ -2,7 +2,7 @@
 
 ADR (Architecture Decision Record) vacib qərarın və səbəbinin qısa yazısıdır.
 
-- Status: təklif edilib (PR təsdiqlənəndə "qəbul edilib" olur)
+- Status: qəbul edilib
 - Tarix: 2026-12-24
 
 ## Vəziyyət
