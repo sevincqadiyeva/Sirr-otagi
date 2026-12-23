@@ -2,7 +2,8 @@ FROM python:3.13-slim
 WORKDIR /kod
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# pip yalnız quraşdırmaq üçün lazımdır. Sonra silirik ki, onun zəiflikləri konteynerdə qalmasın.
+RUN pip install --no-cache-dir -r requirements.txt && pip uninstall --yes pip
 
 COPY alembic.ini .
 COPY migrations migrations
