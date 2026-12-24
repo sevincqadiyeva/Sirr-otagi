@@ -9,9 +9,9 @@ Cavabları əzbərləməyin. Hər cavabdan sonra uyğun faylı açın və sətri
 | Vaxt | Kim | Nə edir | Nə deyir |
 |---|---|---|---|
 | 0:00 | Nilufər | `docker compose up` yazır, `/health` ünvanını açır | "Bir əmrlə tətbiq və baza qalxır, miqrasiyalar özü işləyir." |
-| 0:40 | Sevinc | `/docs` səhifəsində yeni oyun yaradır, `kec` ilə `{"hara": "Laboratoriya"}` göndərir | "Qonşu deyil, ona görə 409 və səbəb gəlir." |
-| 1:10 | Sevinc | README-dəki 7 gedişi edir | "Sonda status qazanıldı olur." |
-| 2:00 | Sevinc | yenə `kec` göndərir | "Bitmiş oyun hərəkət qəbul etmir." |
+| 0:40 | Sevinc | oyunu açır (`localhost:8000`), **Oyuna başla**, yuxarıdakı xəritədən **Laboratoriya** basır | "Qonşu deyil. Qaydanı səhifə yox, server yoxlayır: 409 və səbəb gəlir." |
+| 1:10 | Sevinc | oyunu 7 gedişə bitirir: Kitabxana, mis açar, qapını açmaq, Laboratoriya, qızıl açar, qapını açmaq, Çıxış | "Sonda status qazanıldı olur." |
+| 2:00 | Sevinc | `/docs` səhifəsində həmin oyuna yenə `kec` göndərir | "Bitmiş oyun hərəkət qəbul etmir." |
 | 2:15 | Zenfira | terminaldakı JSON logları göstərir | "Hər gediş və hər rədd oyun nömrəsi və ya ünvanla yazılır." |
 | 2:30 | Zenfira | Actions səhifəsində `main` budağının son yaşıl işini açır | "Lint, testlər, örtük, konteyner, Trivy və Semgrep." |
 
@@ -55,6 +55,7 @@ curl -X POST http://localhost:8000/oyunlar/1/kec -H "Content-Type: application/j
 | `yeni_status` | qayda 4 və 5: qələbə və limit | eyni | giriş həmişə bizim koddan gəlir, boş olmur | `test_4_1` ... `test_5_3` |
 | `davam_etdiyini_yoxla` | qayda 6: bitmiş oyun | eyni | boş status "davam edir" deyil, ona görə rədd edilir | `test_6_1` ... `test_6_4` |
 | `oyun/interfeys.py` | oyunu tapır, qaydanı yoxlayır, yazır, gedişi sayır | üç modulu birləşdirir | API boş mətni 422 ilə rədd edir | `test_oyun.py` |
+| `app/sehife/oyun.js` | hər kliki API sorğusuna çevirir, cavabı ekrana çəkir | oyunu düymələrlə oynamaq üçün; qayda yoxdur, hamısı serverdədir | giriş yazılmır, yalnız düymələr var | `test_sehife.py` səhifənin açıldığını yoxlayır |
 | `loglar.py` | logu bir sətir JSON edir | loglarda axtarmaq asan olsun | əlavə məlumat yoxdursa, yalnız vaxt, səviyyə və mesaj yazılır | `test_loglar.py` |
 
 ## 3. Canlı dəyişiklik, 10 dəqiqə
@@ -80,7 +81,8 @@ Aşağıdakı məşqlərin hamısı layihənin nüsxəsində edilib və testlər
 | `app/oyun/qaydalar.py` | `GEDIS_LIMITI = 10` |
 | `tests/unit/test_qaydalar.py` | 5.1-də 19 → 9, 5.2 və 5.3-də 20 → 10 |
 | `tests/integration/test_oyun.py` | `range(9)` → `range(4)`, sonda 20 → 10 |
-| `README.md`, `docs/user-stories.md`, `docs/ssenariler.md`, `docs/oyun.md` | mətndəki 20 |
+| `app/sehife/oyun.js` | `GEDIS_LIMITI = 10` (yalnız ekrandakı yazı) |
+| `app/sehife/index.html`, `README.md`, `docs/user-stories.md`, `docs/ssenariler.md`, `docs/oyun.md` | mətndəki 20 |
 
 Qırmızı olan testlər: `test_5_1...` və `test_iyirminci_gedisde_meglubiyyet`.
 
@@ -100,6 +102,8 @@ def downgrade():
 ```
 
 Qırmızı olan testlər (`test_xerite.py`): `test_dord_otaq_var` və `test_qapi_her_iki_terefden_gorunur`. Gözlənilən siyahılara "Zirzəmi" əlavə edin.
+
+Oyunun səhifəsində yeni otaq ümumi şəkillə görünür. Öz şəkli və personajı olsun deyə `app/sehife/oyun.js` faylında `OTAQLAR` siyahısına sətir əlavə edin.
 
 ### Məşq 3. Yeni açar: Zirzəmi gümüş açarla açılsın, açar Laboratoriyada olsun
 
