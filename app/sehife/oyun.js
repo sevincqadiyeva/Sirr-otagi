@@ -7,11 +7,11 @@ const GEDIS_LIMITI = 20; // yalnız ekranda göstərmək üçündür
 
 // Dörd kağız. Küncdəki hərflər birlikdə son sözü verir.
 const KAGIZLAR = {
-  I: { herf: "S", metn: "Qutumu üç rəqəm açır. Birincisi: kitabların yatdığı mərtəbələr, bir rəfdə neçədirsə." },
-  II: { herf: "İ", metn: "İkinci rəqəm: qanadı olmayan, amma uçanlar neçədirsə." },
-  III: { herf: "R", metn: "Üçüncü rəqəm: tavandan asılıb mum ağlayanlar neçədirsə." },
-  IV: { herf: "R", metn: "Qan yeddi daş ağırlığındadır, limon iki. Dəniz doqquz daşdır, üzüm dörd." },
-  Lövhə: { herf: "", metn: "Dörd maye. Yüngüldən ağıra. Beşincisi ölümdür." },
+  I: { herf: "S", metn: "Qutum üç rəqəmlə açılır. Birincisini rəfdən öyrən: kitablar neçə mərtəbədə yatır?" },
+  II: { herf: "İ", metn: "İkincisini havada axtar: qanadı yoxdur, amma uçur. Neçə dənədir?" },
+  III: { herf: "R", metn: "Üçüncüsü başının üstündədir: tavandan asılıb, mum ağlayır. Neçə dənədir?" },
+  IV: { herf: "R", metn: "Qanın çəkisi yeddi daşdır, limonunku iki. Dənizinki doqquz, üzümünkü dörd." },
+  Lövhə: { herf: "", metn: "Dörd maye tök, ən yüngüldən ən ağıra. Beşincisinə əl vurma, axırına çıxar!" },
 };
 const QUTUNUN_SIFRESI = "534"; // 5 mərtəbə, 3 uçan kitab, 4 şam
 const DUZGUN_QARISIQ = ["sarı", "bənövşəyi", "qırmızı", "mavi"]; // 2, 4, 7, 9 daş
@@ -27,76 +27,89 @@ const OTAQLAR = {
     sekil: "giris.svg",
     sakin: "cengaver.svg",
     sozler: [
-      "Sahibim dörd kağız gizlədib. Üçü bu otaqdadır.",
-      "Od hər şeyi yandırmır.",
-      "Portretin gözləri səni izləyir. Bəs arxasında nə var?",
-      "Bəzən cavab ayağının altında olur.",
+      "Ağam dörd kağız gizlədib. Üçü elə bu otaqdadır, yaxşı bax.",
+      "Oda atılan hər şey yanıb kül olmur.",
+      "O şəkil gözünü səndən çəkmir, hə? Bəs arxasına baxmısan?",
+      "Hərdən axtardığın şey elə ayağının altında olur.",
     ],
     yerler: [
-      ["Kamin", 522, 390, 156, 62, () => kagizTap("I", "Külün içində yarıyanmış kağız var.")],
-      ["Portret", 512, 88, 176, 196, () => kagizTap("II", "Portretin arxasında kağız var.")],
-      ["Xalçanın küncü", 750, 500, 90, 66, () => kagizTap("III", "Xalçanın altında kağız var.")],
-      ["Sol pəncərə", 332, 128, 104, 230, () => mesaj("Pəncərə bağlıdır. Buradan çıxmaq olmaz.")],
-      ["Sağ pəncərə", 764, 128, 104, 230, () => mesaj("Bayırda heç kim yoxdur.")],
-      ["Bayraq", 66, 88, 116, 230, () => mesaj("Bayrağın arxası boşdur.")],
+      ["Kamin", 522, 390, 156, 62, () => kagizTap("I", "Külün içində yarısı yanmış bir kağız var!")],
+      ["Portret", 512, 88, 176, 196, () => kagizTap("II", "Şəklin arxasında kağız gizlədiblər!")],
+      ["Xalçanın küncü", 750, 500, 90, 66, () => kagizTap("III", "Xalçanın altından kağız çıxdı!")],
+      ["Sol pəncərə", 332, 128, 104, 230, () => mesaj("Pəncərəni möhkəm bağlayıblar, buradan çıxa bilmərəm.")],
+      ["Sağ pəncərə", 764, 128, 104, 230, () => mesaj("Bayırda ins-cins yoxdur...")],
+      ["Bayraq", 66, 88, 116, 230, () => mesaj("Bayrağın arxasında heç nə yoxdur.")],
     ],
   },
   "Kitabxana": {
     sekil: "kitabxana.svg",
     sakin: "bayqus.svg",
     sozler: [
-      "Rəfdə adı olmayan qara bir kitab var.",
-      "Rəqəmləri burada say: rəfə, havaya və tavana bax.",
-      "Ortadakı kitabı da oxu. O biri otaqda lazım olacaq.",
+      "Rəfdə bir qara kitab var, üstündə heç nə yazılmayıb.",
+      "Rəqəm axtarırsan? Onda rəfə bax, havaya bax, bir də başını qaldır, tavana bax.",
+      "Ortadakı kitabı oxumamış getmə, sonra peşman olarsan.",
     ],
     yerler: [
       ["Qara kitab", 430, 146, 30, 68, qutunuAc],
-      ["Açıq kitab", 536, 340, 128, 60, () => kagizTap("IV", "Kitabın arasında dördüncü kağız var.")],
-      ["Pəncərə", 548, 110, 104, 200, () => mesaj("Ay işığı düz kitabın üstünə düşür.")],
-      ["Nərdivan", 742, 78, 80, 370, () => mesaj("Nərdivan çürükdür, çıxmaq olmaz.")],
-      ["Qlobus", 874, 322, 80, 130, () => mesaj("Qlobusun içi boşdur.")],
+      ["Açıq kitab", 536, 340, 128, 60, () => kagizTap("IV", "Kitabın arasından dördüncü kağız çıxdı!")],
+      ["Pəncərə", 548, 110, 104, 200, () => mesaj("Ay işığı düz o kitabın üstünə düşür...")],
+      ["Nərdivan", 742, 78, 80, 370, () => mesaj("Bu nərdivan çürükdür, çıxsam yıxılaram.")],
+      ["Qlobus", 874, 322, 80, 130, () => mesaj("Fırlanır, amma içi boşdur.")],
     ],
   },
   "Laboratoriya": {
     sekil: "laboratoriya.svg",
     sakin: "kabus.svg",
     sozler: [
-      "Mən öz təcrübəmin içində qaldım. Açar çəndədir, onu yalnız düzgün qarışıq çıxarır.",
-      "Lövhədəki yazını dördüncü kağızla birlikdə oxu.",
-      "Kağızların küncündəki hərfləri unutma. Sonda soruşacağam.",
+      "Öz təcrübəm axırıma çıxdı... Açar çəndədir. Mayeləri düz qarışdırsan, özü çıxacaq.",
+      "Lövhəyə nə yazdığımı gördün? Onu dördüncü kağızla tutuşdur.",
+      "Kağızların küncündəki hərflər yadındadır? Axırda soruşacağam.",
     ],
     yerler: [
-      ["Lövhə", 446, 104, 308, 118, () => kagizTap("Lövhə", "Lövhənin küncündə xırda yazı var.")],
+      ["Lövhə", 446, 104, 308, 118, () => kagizTap("Lövhə", "Lövhənin küncündə xırda hərflərlə nəsə yazılıb.")],
       ["Qırmızı maye", 424, 294, 28, 60, () => tok("qırmızı")],
       ["Bənövşəyi maye", 530, 284, 52, 70, () => tok("bənövşəyi")],
       ["Sarı maye", 583, 294, 26, 60, () => tok("sarı")],
       ["Narıncı maye", 611, 284, 60, 70, () => tok("narıncı")],
       ["Mavi maye", 750, 294, 28, 60, () => tok("mavi")],
-      ["Çən", 796, 104, 140, 350, () => mesaj("Dibində qızılı bir şey parıldayır. Mayeni boşaltmaq lazımdır.")],
-      ["Çarxlar", 230, 110, 180, 200, () => mesaj("Çarxlar yüz ildir dayanmır.")],
+      ["Çən", 796, 104, 140, 350, () => mesaj("Dibində nəsə parıldayır! Gərək bu mayeni birtəhər boşaldam.")],
+      ["Çarxlar", 230, 110, 180, 200, () => mesaj("Görəsən, bu çarxlar neçə ildir belə fırlanır?")],
     ],
   },
   "Çıxış": {
     sekil: "cixis.svg",
     sakin: "tulku.svg",
-    sozler: ["Bu qaladan çıxan ilk insan sənsən."],
+    sozler: ["Nəhayət! Bu qaladan sağ-salamat çıxan birinci adam sənsən."],
     yerler: [],
     isiqli: true,
   },
 };
 // Xəritəyə yeni otaq əlavə olunsa, amma burada yazılmasa, səhifə yenə işləyir.
-const YENI_OTAQ = { sekil: "giris.svg", sakin: "cengaver.svg", sozler: ["Bu otaq yenidir, heç kim çəkməyib."], yerler: [] };
+const YENI_OTAQ = { sekil: "giris.svg", sakin: "cengaver.svg", sozler: ["Bura hələ heç kimin ayağı dəyməyib."], yerler: [] };
 const ESYALAR = { "mis açar": "mis-acar.svg", "qızıl açar": "qizil-acar.svg" };
 const SONLUQLAR = {
   "qazanıldı": "Qazandın!",
-  "uduzuldu": "Gedişlər bitdi, uduzdun",
-  "tərk edildi": "Oyunu tərk etdin",
+  "uduzuldu": "Gedişlərin bitdi, qala səni buraxmadı",
+  "tərk edildi": "Oyundan çıxdın",
 };
+
+// Server gedişi rədd edəndə səbəbi yazır, oyunçu onu öz sözləri ilə deyir.
+const SEBEBLER = {
+  "otaq qonşu deyil": "Buradan ora qapı yoxdur.",
+  "qapı kilidlidir": "Qapı kilidlidir, açar tapmalıyam.",
+  "açar uyğun deyil": "Bu açar bu qapıya düşmür.",
+};
+
+const SOZ_GORUNUR = 5000; // sakinin sözü neçə millisaniyə görünür
+const SOZ_GIZLENIR = 12000; // sonra neçə millisaniyə susur
+const MESAJ_GORUNUR = 4000; // oyunçunun öz sözü
 
 let oyun; // oyunun vəziyyəti: serverin son cavabı
 let secilenAcar; // çantada seçilmiş açar
 let yeniAcilan; // indicə açılan qapı, yalnız animasiya üçün
 let sozNomresi = 0; // sakinin növbəti sözü
+let sozVaxti; // sakinin sözünü gizlədən və yenidən göstərən taymer
+let mesajVaxti;
 let tapilanKagizlar = [];
 let hellOlunanlar = []; // həll olunan tapmacalar
 let qarisiq = []; // laboratoriyada tökülən mayelər
@@ -113,6 +126,8 @@ const sagdadir = (hara) => {
 function mesaj(metn, sinif = "") {
   el("mesaj").textContent = metn;
   el("mesaj").className = sinif;
+  clearTimeout(mesajVaxti);
+  mesajVaxti = setTimeout(() => (el("mesaj").textContent = ""), MESAJ_GORUNUR);
 }
 
 function duyme(sinif, klik, ...ici) {
@@ -138,7 +153,7 @@ async function gonder(unvan, melumat) {
   });
   const netice = await cavab.json();
   if (cavab.ok) oyun = netice;
-  else mesaj("Olmaz: " + netice.detail, "olmaz");
+  else mesaj(SEBEBLER[netice.detail] ?? "Olmaz: " + netice.detail, "olmaz");
   return cavab.ok;
 }
 
@@ -151,7 +166,7 @@ async function hereket(is) {
   try {
     await is();
   } catch {
-    mesaj("Server cavab vermir", "olmaz");
+    mesaj("Serverlə əlaqə yoxdur", "olmaz");
   }
   el("oyun").inert = false;
 }
@@ -168,6 +183,7 @@ async function yeri(yer) {
 
 // Ekran qaralır, yeni otaq çəkilir, oyunçu içəri girir və otağın sakini danışır.
 async function otagaGir(yer) {
+  clearTimeout(sozVaxti);
   el("sehne").classList.add("qaranliq");
   await gozle(350);
   goster();
@@ -198,14 +214,14 @@ async function ac(hara, acar) {
   if (!(await gonder(`/${oyun.id}/ac`, { hara, acar }))) return;
   yeniAcilan = hara;
   goster();
-  mesaj("Qapı açıldı!");
+  mesaj("Hə, qapı açıldı!");
 }
 
 async function gotur(esya) {
   await yeri(58);
   if (!(await gonder(`/${oyun.id}/gotur`, { esya }))) return;
   goster();
-  mesaj(`Tapdım: ${esya}!`);
+  mesaj(`Budur, ${esya}!`);
 }
 
 async function terkEt() {
@@ -221,7 +237,7 @@ function qapiyaBas(qapi) {
 function acarSec(esya) {
   secilenAcar = esya;
   cantaniGoster();
-  mesaj("İndi bağlı qapıya basım.");
+  mesaj("Görək bu açar hansı qapıya düşür.");
 }
 
 // ---------- Axtarış və tapmacalar ----------
@@ -265,40 +281,48 @@ function sehvCavab(metn) {
 }
 
 async function qutunuAc() {
-  if (hellOlunanlar.includes("qutu")) return mesaj("Qutu artıq boşdur.");
-  const cavab = await kagizAc("Gizli qutu", "Kitabın içi oyulub, orada kilidli qutu var. Üç rəqəm lazımdır.", "", true);
-  if (cavab === QUTUNUN_SIFRESI) hellEt("qutu", "Qutu açıldı! İçindən mis açar düşdü.");
-  else if (cavab) sehvCavab("Qutu açılmadı.");
+  if (hellOlunanlar.includes("qutu")) return mesaj("Burada daha heç nə yoxdur.");
+  const cavab = await kagizAc("Gizli qutu", "Kitabın içini oyub ora balaca bir qutu qoyublar. Üç rəqəmlə açılır.", "", true);
+  if (cavab === QUTUNUN_SIFRESI) hellEt("qutu", "Açıldı! Qutudan mis açar düşdü.");
+  else if (cavab) sehvCavab("Yox, bu rəqəmlər deyil.");
 }
 
 function tok(reng) {
-  if (hellOlunanlar.includes("çən")) return mesaj("Çən artıq boşdur.");
+  if (hellOlunanlar.includes("çən")) return mesaj("Çən boşdur, daha tökməyim.");
   qarisiq.push(reng);
   if (reng !== "narıncı" && qarisiq.length < DUZGUN_QARISIQ.length) {
-    return mesaj(`Tökdüm: ${reng}. Maye sayı: ${qarisiq.length}.`);
+    return mesaj(`Bu da ${reng}. Hələlik ${qarisiq.length} maye tökmüşəm.`);
   }
   const duzgundur = qarisiq.join() === DUZGUN_QARISIQ.join();
   qarisiq = [];
-  if (duzgundur) hellEt("çən", "Çən boşaldı! Dibindən qızıl açar çıxdı.");
-  else sehvCavab("Partladı! Hər şeyi yenidən tökməliyəm.");
+  if (duzgundur) hellEt("çən", "Alındı! Çən boşaldı, dibindən qızıl açar çıxdı.");
+  else sehvCavab("Partladı! Gərək hamısını təzədən töküm.");
 }
 
 async function sonSual() {
   if (hellOlunanlar.includes("söz")) return true;
-  const cavab = await kagizAc("Kabus yolu kəsir", "Dörd kağız, dörd hərf. Bu qala hansı sözün üstündə durub?", "", true);
+  const cavab = await kagizAc("Kabus yolunu kəsdi", "Dörd kağız, dörd hərf. Hərfləri düz, sözü mənə de, buraxım gedəsən.", "", true);
   if (cavab.toLocaleUpperCase("az").replaceAll("İ", "I") === SON_SOZ) {
     hellOlunanlar.push("söz");
     return true;
   }
-  sehvCavab("Kabus başını buladı: bu söz deyil.");
+  sehvCavab("Kabus güldü: «Yox, o söz deyil!»");
   return false;
 }
 
-// Sakin növbəti sözünü deyir. Bu, yalnız söhbətdir, serverə sorğu getmir.
+// Sakin növbəti sözünü deyir, bir azdan susur, sonra yenə danışır. Serverə sorğu getmir.
 function danis() {
   const { sozler } = otaqMelumati(oyun.otaq);
   el("soz").textContent = sozler[sozNomresi % sozler.length];
+  el("soz").classList.add("gorunur");
   sozNomresi += 1;
+  clearTimeout(sozVaxti);
+  sozVaxti = setTimeout(sus, SOZ_GORUNUR);
+}
+
+function sus() {
+  el("soz").classList.remove("gorunur");
+  if (oyun.status === "davam edir") sozVaxti = setTimeout(danis, SOZ_GIZLENIR);
 }
 
 // ---------- Ekrana çəkmək ----------
@@ -378,7 +402,7 @@ function goster() {
   el("terk").hidden = bitib;
   if (bitib) {
     el("basliq").textContent = SONLUQLAR[oyun.status];
-    el("izah").textContent = `Gediş sayı: ${oyun.gedis_sayi}`;
+    el("izah").textContent = `Cəmi ${oyun.gedis_sayi} gediş etdin.`;
     el("basla").textContent = "Yenidən oyna";
   }
 }

@@ -61,8 +61,9 @@ header, footer { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: ce
 #sakin button:hover img { filter: none; }
 #soz, #mesaj { position: absolute; bottom: 103%; left: 50%; translate: -50%; width: max-content; padding: .8cqw 1.5cqw;
   border-radius: 1.4cqw; background: #fff8e6; color: #2a1a0d; text-align: center; font-size: max(13px, 1.7cqw); line-height: 1.25; }
-#soz { max-width: 25cqw; z-index: 1; pointer-events: none; box-shadow: 0 .4cqw 1.5cqw #0008; }
+#soz { max-width: 25cqw; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s; box-shadow: 0 .4cqw 1.5cqw #0008; }
 #mesaj { max-width: 30cqw; background: #ffe08a; }
+#soz.gorunur { opacity: 1; }
 #soz:empty, #mesaj:empty { display: none; }
 #mesaj.olmaz { background: #b5352f; color: #fff; animation: silkelen .3s; }
 @keyframes silkelen { 25% { translate: -54%; } 75% { translate: -46%; } }
