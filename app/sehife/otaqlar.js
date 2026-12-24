@@ -19,6 +19,7 @@ export const ESYALAR = { "mis açar": "mis-acar.svg", "qızıl açar": "qizil-ac
 
 // Hər otağın şəkli, sakini, onun sözləri və axtarmaq olan yerlər. Otaqların sırası xəritədəki kimidir.
 // Yer: [adı, x, y, en, hündürlük, basanda nə olur]. Ölçülər 2000 x 600 olan şəkildəki kimidir.
+// "uc" gizli kağızın görünən ucudur: [x, y, neçə dərəcə çevrilib].
 // Basanda ya kağız tapılır, ya yağ, ya tapmaca açılır, ya da oyunçu sadəcə bir söz deyir.
 export const OTAQLAR = {
   "Giriş": {
@@ -32,9 +33,9 @@ export const OTAQLAR = {
       "Hərdən axtardığın şey elə ayağının altında olur.",
     ],
     yerler: [
-      ["Kamin", 922, 390, 156, 62, { kagiz: "I", metn: "Külün içində yarısı yanmış bir kağız var!" }],
-      ["Portret", 912, 88, 176, 196, { kagiz: "II", metn: "Şəklin arxasında kağız gizlədiblər!" }],
-      ["Xalçanın küncü", 1150, 500, 90, 66, { kagiz: "III", metn: "Xalçanın altından kağız çıxdı!" }],
+      ["Kamin", 922, 390, 156, 62, { kagiz: "I", metn: "Külün içində yarısı yanmış bir kağız var!", uc: [1048, 448, 180] }],
+      ["Portret", 912, 88, 176, 196, { kagiz: "II", metn: "Şəklin arxasında kağız gizlədiblər!", uc: [1078, 206, 90] }],
+      ["Xalçanın küncü", 1150, 500, 90, 66, { kagiz: "III", metn: "Xalçanın altından kağız çıxdı!", uc: [1203, 500, 41] }],
       ["Sandıq", 1512, 366, 156, 96, "Sandıq kilidlidir. Silkələyirəm, içi boşdur."],
       ["Saat", 1402, 90, 96, 362, "Saat hələ də işləyir... Bəs onu kim qurur?"],
       ["Qılınclar", 1510, 100, 160, 200, "Divara elə bərkidiblər ki, tərpənmir."],
@@ -56,7 +57,7 @@ export const OTAQLAR = {
     ],
     yerler: [
       ["Qara kitab", 830, 146, 30, 68, { tapmaca: "qutu" }],
-      ["Açıq kitab", 936, 340, 128, 60, { kagiz: "IV", metn: "Kitabın arasından dördüncü kağız çıxdı!" }],
+      ["Açıq kitab", 936, 340, 128, 60, { kagiz: "IV", metn: "Kitabın arasından dördüncü kağız çıxdı!", uc: [1022, 329, 8] }],
       ["Pəncərə", 948, 110, 104, 200, "Ay işığı düz o kitabın üstünə düşür..."],
       ["Nərdivan", 1142, 78, 80, 370, "Bu nərdivan çürükdür, çıxsam yıxılaram."],
       ["Qlobus", 1274, 322, 80, 130, "Fırlanır, amma içi boşdur."],
