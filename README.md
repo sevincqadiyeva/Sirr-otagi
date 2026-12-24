@@ -31,12 +31,17 @@ docker compose down --volumes
 http://localhost:8000 səhifəsini açın və **Oyuna başla** basın:
 
 - otaq qaranlıqdır, siçan fənərdir: gəzdirin və şübhəli yerlərə basın
+- siçanı kənara aparanda otaq sürüşür
 - tapılan kağızlar aşağıda qalır; üç tapmaca onların köməyi ilə həll olunur
+- qıfılın çarxlarını siçanın təkəri və ya oxlarla fırladın
+- fənərin yağı azalır, otaqlardakı yağ şüşələrini götürün
+- kölgə görünəndə işığı onun üstünə tutun, yoxsa kağız oğurlayır
+- ulduzlar: qazanmaq, ən çox 9 gediş, ən çox 5 dəqiqə
 - keçmək üçün qapıya, götürmək üçün açara basın
 - kilidli qapını açmaq üçün əvvəl çantadakı açara, sonra qapıya basın
 - məsləhət almaq üçün otaqdakı personaja bir neçə dəfə basın
 
-Axtarış və tapmaca gediş sayılmır. Tapmacalar yalnız səhifədədir, API ilə oynayanda yoxdur.
+Axtarış və tapmaca gediş sayılmır. Tapmacalar, kölgə, yağ və vaxt yalnız səhifədədir, API ilə oynayanda yoxdur.
 
 ### HTTP API ilə oynamaq
 
