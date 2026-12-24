@@ -27,14 +27,24 @@ header, footer { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: ce
 #sehne:not(.qaranliq) #otaq { animation: ad 2.4s; }
 @keyframes ad { 0% { opacity: 0; scale: .85; } 25%, 65% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.05; } }
 
+/* Zülmət: hər yer qaranlıqdır, yalnız fənərin ətrafı görünür */
+#zulmet { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle max(17cqw, 110px) at var(--x, 50%) var(--y, 40%), #ffb84d12 20%, #04030ae6 100%); }
+
+/* Axtarmaq olan yerlər görünmür, yalnız siçanın şəkli dəyişir. Bu qat otağın şəkli ilə eyni ölçüdədir. */
+#yerler { position: absolute; height: 100%; aspect-ratio: 2 / 1; left: 50%; translate: -50%; }
+#yerler button { position: absolute; padding: 0; cursor: zoom-in; }
+.titre { animation: titreme .4s; }
+@keyframes titreme { 20%, 60% { translate: -8px 3px; } 40%, 80% { translate: 8px -3px; } }
+
 /* Qapı: çərçivənin arxasında o biri otaq, qabağında taxta lay. Qapı açılanda lay fırlanır. */
 .qapi { position: absolute; bottom: 21%; width: 13cqw; height: 25cqw; padding: 0; border: .8cqw solid #1f130c; border-bottom: 0;
-  border-radius: 6.5cqw 6.5cqw 0 0; background: center / cover; perspective: 60cqw;
+  border-radius: 6.5cqw 6.5cqw 0 0; background: center / cover; perspective: 60cqw; filter: brightness(.6); transition: filter .2s;
   box-shadow: 0 0 0 1cqw #83728a, 0 0 0 1.3cqw #2a2030; }
 .qapi.sol { left: 4%; }
 .qapi.sag { right: 4%; }
 .qapi.orta { left: 43.5%; }
-.qapi:hover { box-shadow: 0 0 0 1cqw #a893b0, 0 0 0 1.3cqw #2a2030, 0 0 4cqw 1cqw #ffd76a; }
+.qapi:hover { filter: none; box-shadow: 0 0 0 1cqw #a893b0, 0 0 0 1.3cqw #2a2030, 0 0 4cqw 1cqw #ffd76a; }
 .lay { position: absolute; inset: 0; border-radius: 5.7cqw 5.7cqw 0 0; transform-origin: left; display: grid; place-content: center;
   background: linear-gradient(#2b2c36 0 0) 0 28% / 78% 1cqw no-repeat, linear-gradient(#2b2c36 0 0) 0 80% / 78% 1cqw no-repeat,
     linear-gradient(90deg, #0000, #0007), repeating-linear-gradient(90deg, #8a5530 0 2.3cqw, #4d2c17 2.3cqw 2.6cqw); }
@@ -47,11 +57,11 @@ header, footer { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: ce
 
 /* Sakin: otaqda yaşayan personaj */
 #sakin button { position: absolute; left: 21.5%; bottom: 15%; width: 13cqw; padding: 0; }
-#sakin img { display: block; width: 100%; max-height: 23cqw; object-position: bottom; }
-#sakin button:hover img { filter: drop-shadow(0 0 1cqw #ffe9b0); }
+#sakin img { filter: brightness(.7); display: block; width: 100%; max-height: 23cqw; object-position: bottom; }
+#sakin button:hover img { filter: none; }
 #soz, #mesaj { position: absolute; bottom: 103%; left: 50%; translate: -50%; width: max-content; padding: .8cqw 1.5cqw;
   border-radius: 1.4cqw; background: #fff8e6; color: #2a1a0d; text-align: center; font-size: max(13px, 1.7cqw); line-height: 1.25; }
-#soz { max-width: 25cqw; z-index: 1; box-shadow: 0 .4cqw 1.5cqw #0008; }
+#soz { max-width: 25cqw; z-index: 1; pointer-events: none; box-shadow: 0 .4cqw 1.5cqw #0008; }
 #mesaj { max-width: 30cqw; background: #ffe08a; }
 #soz:empty, #mesaj:empty { display: none; }
 #mesaj.olmaz { background: #b5352f; color: #fff; animation: silkelen .3s; }
@@ -65,7 +75,7 @@ header, footer { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: ce
 @keyframes uc { from { filter: drop-shadow(0 0 .5cqw #ffd76a); } to { filter: drop-shadow(0 0 2cqw #ffd76a); translate: 0 -1cqw; } }
 
 /* Oyunçu */
-#oyuncu { position: absolute; left: 46%; bottom: 5%; width: 14cqw; translate: -50%; transition: left .9s linear; pointer-events: none; }
+#oyuncu { position: absolute; left: 41%; bottom: 5%; width: 14cqw; translate: -50%; transition: left .9s linear; pointer-events: none; }
 #oyuncu svg { display: block; width: 100%; overflow: visible; animation: nefes 1.8s infinite alternate ease-in-out; transform-origin: bottom; }
 #oyuncu.sola svg { scale: -1 1; }
 #oyuncu.ani { transition: none; }
@@ -91,7 +101,21 @@ header, footer { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: ce
 #basla { padding: 14px 34px; border-radius: 12px; background: #e8b04b; color: #21160b; font-size: 22px; font-weight: bold; }
 #basla:hover { background: #ffd076; }
 
-/* Çanta */
+/* Kağız */
+#kagiz { width: min(460px, 92vw); padding: 0; border: 0; background: none; }
+#kagiz::backdrop { background: #04030acc; }
+#kagiz form { position: relative; display: grid; gap: 16px; justify-items: center; padding: 34px 30px 26px; text-align: center; color: #2e1c0c;
+  font-size: 21px; background: radial-gradient(circle at 80% 90%, #7a4a1c55, transparent 40%), radial-gradient(#efdcae, #cfae72);
+  clip-path: polygon(0 2%, 12% 0, 38% 2%, 70% 0, 100% 3%, 98% 40%, 100% 75%, 97% 100%, 60% 98%, 25% 100%, 1% 97%, 3% 50%); }
+#kagiz h2 { font-size: 25px; }
+#kagiz input { width: 190px; padding: 8px; border: 2px solid #6b4326; border-radius: 6px; background: #fff6dc; color: inherit; font: inherit;
+  font-size: 26px; text-align: center; letter-spacing: 6px; }
+#kagiz button { padding: 8px 24px; border-radius: 8px; background: #4d2f1a; color: #ffe9b0; font-size: 18px; }
+#kagiz-herf { position: absolute; right: 26px; bottom: 16px; font-size: 40px; color: #8c1d34; }
+
+/* Çanta və kağızlar */
+#qeydler { display: flex; gap: 6px; }
+#qeydler button { padding: 6px 12px; border-radius: 4px; background: #dcc48c; color: #2e1c0c; }
 #canta { display: flex; gap: 8px; }
 #canta button { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 2px solid #5a4534; border-radius: 10px; background: #1d1511; }
 #canta img { width: 52px; }
@@ -103,7 +127,7 @@ header, footer { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: ce
   .qapi { width: 21cqw; height: 42cqw; border-radius: 10.5cqw 10.5cqw 0 0; }
   .lay { border-radius: 9.7cqw 9.7cqw 0 0; }
   .lay img { width: 8cqw; }
-  #sakin button { width: 24cqw; left: 26%; bottom: 24%; }
+  #sakin button { width: 21cqw; left: 13%; bottom: 4%; }
   #sakin img { max-height: 44cqw; }
   #soz { max-width: 46cqw; }
   #esyalar { left: 60%; bottom: 8%; }

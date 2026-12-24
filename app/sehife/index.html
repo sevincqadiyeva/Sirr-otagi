@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="uslub.css">
 </head>
 <body>
-  <main>
+  <main id="oyun">
     <header>
       <h1>Sirr otağı</h1>
       <nav id="xerite" aria-label="Xəritə"></nav>
@@ -17,6 +17,8 @@
 
     <section id="sehne">
       <h2 id="otaq"></h2>
+      <div id="yerler"></div>
+      <div id="zulmet"></div>
       <div id="qapilar"></div>
       <div id="sakin"></div>
       <div id="esyalar"></div>
@@ -57,7 +59,7 @@
 
       <div id="perde">
         <h2 id="basliq">Sirr otağı</h2>
-        <p id="izah">Gecə köhnə qalaya girdin və qapı arxanca bağlandı. Açarları tap, qapıları aç və 20 gedişə çıxışa çat.</p>
+        <p id="izah">Qalanın sahibi 1893-cü ildə öz laboratoriyasında yoxa çıxıb. Açarları gizlədib, sirrini dörd kağıza yazıb. Sən içəri girdin və qapı arxanca bağlandı. Fənərlə hər yeri axtar. 20 gedişin var.</p>
         <button id="basla">Oyuna başla</button>
       </div>
     </section>
@@ -65,9 +67,21 @@
     <footer>
       <span>Çanta</span>
       <div id="canta"></div>
+      <span>Kağızlar</span>
+      <div id="qeydler"></div>
       <button id="terk" hidden>Oyunu tərk et</button>
     </footer>
   </main>
+
+  <dialog id="kagiz">
+    <form method="dialog">
+      <h2 id="kagiz-basliq"></h2>
+      <p id="kagiz-metn"></p>
+      <input id="cavab" autocomplete="off" aria-label="Cavab">
+      <button id="kagiz-duyme"></button>
+      <b id="kagiz-herf"></b>
+    </form>
+  </dialog>
   <script src="oyun.js"></script>
 </body>
 </html>
