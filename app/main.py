@@ -1,7 +1,9 @@
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
@@ -38,3 +40,7 @@ def health():
     except OperationalError:
         raise HTTPException(status_code=503, detail="baza işləmir") from None
     return {"status": "ok"}
+
+
+# Oyunun səhifəsi. Ən sonda qoşulur ki, yuxarıdakı ünvanları örtməsin.
+app.mount("/", StaticFiles(directory=Path(__file__).parent / "sehife", html=True))

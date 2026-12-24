@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sirr otağı</title>
+  <link rel="icon" href="sekiller/qizil-acar.svg">
+  <link rel="stylesheet" href="uslub.css">
+</head>
+<body>
+  <main id="oyun">
+    <header>
+      <h1>Sirr otağı</h1>
+      <nav id="xerite" aria-label="Xəritə"></nav>
+      <label id="yag">Yağ <meter id="yag-olcu" max="100" low="30" optimum="100" value="100"></meter></label>
+      <span id="vaxt">0:00</span>
+      <span id="gedis"></span>
+    </header>
+
+    <section id="sehne">
+      <!-- Qaranlıqda qalan hissə: otaq, qapılar, sakin -->
+      <div class="dunya" id="otaq-sekli">
+        <div id="yerler"></div>
+        <div id="qapilar"></div>
+        <div id="sakin"></div>
+      </div>
+      <div id="on"></div>
+      <div id="zulmet"></div>
+      <div id="duman"></div>
+
+      <!-- Qaranlıqda da görünən hissə: yazılar, açarlar, kölgə, oyunçu -->
+      <div class="dunya ust">
+        <div id="qapi-adlari"></div>
+        <div id="esyalar"></div>
+        <p id="soz"></p>
+        <img id="kolge" src="sekiller/kolge.svg" alt="Kölgə" hidden>
+        <div id="oyuncu">
+          <svg viewBox="0 0 120 200" aria-label="Oyunçu">
+          <defs>
+            <linearGradient id="palto" x2="1"><stop stop-color="#8f5a2c"/><stop offset=".6" stop-color="#c98f4e"/><stop offset="1" stop-color="#a8703a"/></linearGradient>
+            <linearGradient id="papaq" x2="0" y2="1"><stop stop-color="#8a5a34"/><stop offset="1" stop-color="#5a3620"/></linearGradient>
+            <radialGradient id="uz" cx=".62" cy=".4"><stop stop-color="#ffdcb8"/><stop offset="1" stop-color="#eab58a"/></radialGradient>
+            <radialGradient id="fener"><stop stop-color="#ffe08a" stop-opacity=".85"/><stop offset="1" stop-color="#ffc04a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="60" cy="194" rx="36" ry="6" opacity=".45"/>
+          <g class="ayaq o-biri"><path d="M57 140h16v36H57z" fill="#2c3558"/><path d="M55 166h20v18h10q4 0 4 9H55z" fill="#3d2414"/></g>
+          <g class="ayaq"><path d="M45 140h16v36H45z" fill="#3b4675"/><path d="M43 166h20v18h10q4 0 4 9H43z" fill="#5a3720"/><path d="M43 166h20v6H43z" fill="#8a5a34"/></g>
+          <path d="M16 84q0-8 8-8h20v54H24q-8 0-8-8z" fill="#5d7a48"/><path d="M16 104h26v7H16z" fill="#3f5732"/><rect x="14" y="64" width="32" height="14" rx="7" fill="#d9b98a"/><path d="M22 64v14M36 64v14" stroke="#8a5a34" stroke-width="3"/>
+          <path class="serf" d="M46 76Q24 74 6 90Q18 90 16 100Q34 88 50 86Z" fill="#d8413c"/>
+          <path d="M40 76Q60 68 80 76L94 152Q62 164 28 152Z" fill="url(#palto)"/>
+          <path d="M66 78L72 158Q84 156 94 152L80 76Z" fill="#7d4c26" opacity=".45"/><path d="M50 76L66 104L78 76Z" fill="#f4ead2"/><path d="M50 74L46 100L66 116ZM80 74L84 98L66 116Z" fill="#a8703a"/>
+          <path d="M34 116H87l2 11H32z" fill="#4d2f1a"/><rect x="59" y="114" width="15" height="15" rx="3" fill="#ffd05a"/><path d="M36 134h16v12H34z" fill="#8f5a2c"/>
+          <path d="M42 72Q62 86 82 72L82 82Q62 96 40 83Z" fill="#e8524a"/>
+          <path d="M34 48Q30 74 44 76Q38 60 42 44Z" fill="#6b3d1f"/>
+          <circle cx="64" cy="48" r="27" fill="url(#uz)"/><ellipse cx="42" cy="52" rx="5" ry="7" fill="#eab58a"/>
+          <circle cx="58" cy="60" r="5" fill="#ff8f7a" opacity=".45"/><circle cx="83" cy="59" r="4" fill="#ff8f7a" opacity=".45"/>
+          <g class="goz"><ellipse cx="63" cy="49" rx="6" ry="7.5" fill="#fff"/><ellipse cx="80" cy="49" rx="5" ry="7.5" fill="#fff"/><circle cx="65" cy="50" r="4.2" fill="#3d2414"/><circle cx="81" cy="50" r="4" fill="#3d2414"/><circle cx="66.5" cy="48" r="1.5" fill="#fff"/><circle cx="82.5" cy="48" r="1.5" fill="#fff"/></g>
+          <path d="M55 39Q62 34 69 38M76 38Q81 35 86 39" stroke="#6b3d1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M73 53q5 4 0 6" stroke="#c98a62" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M64 65Q73 71 80 64" stroke="#8a3b2c" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M36 44Q38 30 52 28Q48 40 40 54Z" fill="#7d4826"/>
+          <path d="M36 32Q34 2 54 4Q62 8 70 3Q90 2 90 30Z" fill="url(#papaq)"/><path d="M36 24Q62 32 90 23V33H36Z" fill="#d8413c"/>
+          <path d="M14 36Q36 22 62 26T112 32Q92 42 62 42T14 36Z" fill="#7a4e2c"/><path d="M14 36Q36 26 62 30T112 32Q90 34 62 34T14 36Z" fill="#a87446"/>
+          <path d="M42 26Q28 14 32-6Q46 2 46 24Z" fill="#4fb3a5"/><path d="M33-4Q36 12 44 25" stroke="#d8fff6" stroke-width="1.8" fill="none"/>
+          <circle cx="102" cy="136" r="44" fill="url(#fener)"/>
+          <path d="M74 88Q82 108 98 112" stroke="#b97f42" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="101" cy="112" r="7" fill="#ffd3a8"/>
+          <g class="fener"><path d="M92 124Q102 106 112 124" fill="none" stroke="#2a1a12" stroke-width="3"/><path d="M91 122h22l3 5H88z" fill="#2a1a12"/><path d="M91 127h22v22H91z" fill="#fff0b8"/><path d="M102 131q7 8 0 15q-7-7 0-15z" fill="#ff9d3c"/><path d="M91 127v22M113 127v22M88 149h28v5H88z" stroke="#2a1a12" stroke-width="3" fill="#2a1a12"/></g>
+        </svg>
+        </div>
+      </div>
+      <h2 id="otaq"></h2>
+      <p id="mesaj" role="status"></p>
+
+      <div id="perde">
+        <h2 id="basliq">Sirr otağı</h2>
+        <p id="ulduzlar"></p>
+        <p id="izah">1893-cü ildə bu qalanın sahibi bir gecədə yoxa çıxıb. Deyirlər, sirrini dörd kağıza yazıb, açarları da elə gizlədib ki, heç kim tapmasın. Sən içəri keçən kimi qapı çırpılıb bağlandı. Götür fənəri, axtar. Amma ehtiyatlı ol: qaranlıqda tək deyilsən.</p>
+        <button id="basla">Oyuna başla</button>
+      </div>
+    </section>
+
+    <footer>
+      <span>Çanta</span>
+      <div id="canta"></div>
+      <span>Kağızlar</span>
+      <div id="qeydler"></div>
+      <button class="sade" id="ses">Səs: var</button>
+      <button class="sade" id="tam-ekran">Tam ekran</button>
+      <button class="sade" id="terk" hidden>Oyundan çıx</button>
+    </footer>
+  </main>
+
+  <dialog id="kagiz">
+    <form method="dialog">
+      <h2 id="kagiz-basliq"></h2>
+      <p id="kagiz-metn"></p>
+      <div id="qifil"></div>
+      <button id="kagiz-duyme" value="aç"></button>
+      <b id="kagiz-herf"></b>
+    </form>
+  </dialog>
+  <script type="module" src="oyun.js"></script>
+</body>
+</html>
