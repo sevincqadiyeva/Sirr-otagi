@@ -3,10 +3,14 @@
 Hər hərəkət eyni ardıcıllıqla gedir: oyunu tap, qaydanı yoxla, dəyişikliyi yaz, gedişi say.
 """
 
+import logging
+
 from app.inventar import interfeys as inventar
 from app.oyun import qaydalar
 from app.oyun.modeller import Oyun
 from app.xerite import interfeys as xerite
+
+log = logging.getLogger("sirr")
 
 
 class OyunTapilmadi(Exception):
@@ -18,6 +22,7 @@ def yeni_oyun(sessiya):
     sessiya.add(oyun)
     sessiya.flush()  # baza oyuna nömrə (id) verir
     inventar.oyuncu_yarat(sessiya, oyun.id, xerite.BASLANGIC_OTAQ)
+    log.info("yeni oyun", extra={"melumat": {"oyun_id": oyun.id}})
     return veziyyet(sessiya, oyun.id)
 
 
@@ -67,6 +72,7 @@ def ac(sessiya, oyun_id, hara, acar):
 def terk_et(sessiya, oyun_id):
     oyun = _davam_eden_oyunu_tap(sessiya, oyun_id)
     oyun.status = qaydalar.TERK_EDILDI
+    log.info("oyun tərk edildi", extra={"melumat": {"oyun_id": oyun_id}})
     return veziyyet(sessiya, oyun_id)
 
 
@@ -91,4 +97,6 @@ def _gedisi_say(sessiya, oyun):
     oyun.gedis_sayi += 1
     otaq = inventar.oyuncunun_otagi(sessiya, oyun.id)
     oyun.status = qaydalar.yeni_status(otaq, oyun.gedis_sayi)
+    melumat = {"oyun_id": oyun.id, "gedis_sayi": oyun.gedis_sayi, "status": oyun.status}
+    log.info("gediş qəbul edildi", extra={"melumat": melumat})
     return veziyyet(sessiya, oyun.id)

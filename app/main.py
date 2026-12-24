@@ -1,12 +1,18 @@
+import logging
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
 from app.baza import engine
+from app.loglar import loglari_qur
 from app.oyun.api import router
 from app.oyun.interfeys import OyunTapilmadi
 from app.oyun.qaydalar import QaydaPozuldu
+
+loglari_qur()
+log = logging.getLogger("sirr")
 
 app = FastAPI(title="Sirr otağı")
 app.include_router(router)
@@ -19,6 +25,8 @@ def oyun_tapilmadi(request, xeta):
 
 @app.exception_handler(QaydaPozuldu)
 def qayda_pozuldu(request, xeta):
+    melumat = {"unvan": request.url.path, "sebeb": str(xeta)}
+    log.warning("hərəkət rədd edildi", extra={"melumat": melumat})
     return JSONResponse(status_code=409, content={"detail": str(xeta)})
 
 
