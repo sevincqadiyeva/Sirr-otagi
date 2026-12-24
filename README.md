@@ -1,6 +1,6 @@
 # Sirr otağı
 
-Otaq oyunu. Oyunçu köhnə qalada otaqları gəzir, açar götürür, qapı açır və 20 gedişə çıxışa çatmalıdır. Oyun brauzerdə oynanılır, qaydaların hamısını server yoxlayır.
+Otaq oyunu. Oyunçu qaranlıq qalada fənərlə ipucu axtarır, gizli açarları tapır, qapıları açır və 20 gedişə çıxışa çatmalıdır. Oyun brauzerdə oynanılır, 6 qaydanı server yoxlayır.
 
 ```
 Giriş --(açıq)-- Kitabxana --(mis açar)-- Laboratoriya --(qızıl açar)-- Çıxış
@@ -30,9 +30,13 @@ docker compose down --volumes
 
 http://localhost:8000 səhifəsini açın və **Oyuna başla** basın:
 
+- otaq qaranlıqdır, siçan fənərdir: gəzdirin və şübhəli yerlərə basın
+- tapılan kağızlar aşağıda qalır; üç tapmaca onların köməyi ilə həll olunur
 - keçmək üçün qapıya, götürmək üçün açara basın
 - kilidli qapını açmaq üçün əvvəl çantadakı açara, sonra qapıya basın
-- məsləhət almaq üçün otaqdakı personaja basın
+- məsləhət almaq üçün otaqdakı personaja bir neçə dəfə basın
+
+Axtarış və tapmaca gediş sayılmır. Tapmacalar yalnız səhifədədir, API ilə oynayanda yoxdur.
 
 ### HTTP API ilə oynamaq
 
@@ -88,7 +92,7 @@ Modul monolit: bir tətbiq, üç modul. Modullar bir-birini yalnız `interfeys.p
 | `app/xerite` | otaqlar və qapılar |
 | `app/inventar` | oyunçu və əşyalar |
 | `app/oyun` | gedişlər, HTTP API, 6 qayda (`qaydalar.py`) |
-| `app/sehife` | oyunun səhifəsi: HTML, CSS, JavaScript və şəkillər; qayda yoxdur |
+| `app/sehife` | oyunun səhifəsi: görüntü və tapmacalar (HTML, CSS, JavaScript); 6 qayda burada deyil |
 | `migrations` | baza miqrasiyaları |
 | `tests` | unit və inteqrasiya testləri |
 
