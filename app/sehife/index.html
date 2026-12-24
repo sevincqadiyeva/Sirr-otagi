@@ -12,20 +12,30 @@
     <header>
       <h1>Sirr otağı</h1>
       <nav id="xerite" aria-label="Xəritə"></nav>
+      <label id="yag">Yağ <meter id="yag-olcu" max="100" low="30" optimum="100" value="100"></meter></label>
+      <span id="vaxt">0:00</span>
       <span id="gedis"></span>
     </header>
 
     <section id="sehne">
-      <h2 id="otaq"></h2>
-      <div id="yerler"></div>
+      <!-- Qaranlıqda qalan hissə: otaq, qapılar, sakin -->
+      <div class="dunya" id="otaq-sekli">
+        <div id="yerler"></div>
+        <div id="qapilar"></div>
+        <div id="sakin"></div>
+      </div>
+      <div id="on"></div>
       <div id="zulmet"></div>
-      <div id="qapilar"></div>
-      <div id="sakin"></div>
-      <div id="esyalar"></div>
+      <div id="duman"></div>
 
-      <div id="oyuncu">
-        <p id="mesaj" role="status"></p>
-        <svg viewBox="0 0 120 200" aria-label="Oyunçu">
+      <!-- Qaranlıqda da görünən hissə: yazılar, açarlar, kölgə, oyunçu -->
+      <div class="dunya ust">
+        <div id="qapi-adlari"></div>
+        <div id="esyalar"></div>
+        <p id="soz"></p>
+        <img id="kolge" src="sekiller/kolge.svg" alt="Kölgə" hidden>
+        <div id="oyuncu">
+          <svg viewBox="0 0 120 200" aria-label="Oyunçu">
           <defs>
             <linearGradient id="palto" x2="1"><stop stop-color="#8f5a2c"/><stop offset=".6" stop-color="#c98f4e"/><stop offset="1" stop-color="#a8703a"/></linearGradient>
             <linearGradient id="papaq" x2="0" y2="1"><stop stop-color="#8a5a34"/><stop offset="1" stop-color="#5a3620"/></linearGradient>
@@ -55,11 +65,15 @@
           <path d="M74 88Q82 108 98 112" stroke="#b97f42" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="101" cy="112" r="7" fill="#ffd3a8"/>
           <g class="fener"><path d="M92 124Q102 106 112 124" fill="none" stroke="#2a1a12" stroke-width="3"/><path d="M91 122h22l3 5H88z" fill="#2a1a12"/><path d="M91 127h22v22H91z" fill="#fff0b8"/><path d="M102 131q7 8 0 15q-7-7 0-15z" fill="#ff9d3c"/><path d="M91 127v22M113 127v22M88 149h28v5H88z" stroke="#2a1a12" stroke-width="3" fill="#2a1a12"/></g>
         </svg>
+        </div>
       </div>
+      <h2 id="otaq"></h2>
+      <p id="mesaj" role="status"></p>
 
       <div id="perde">
         <h2 id="basliq">Sirr otağı</h2>
-        <p id="izah">1893-cü ildə bu qalanın sahibi bir gecədə yoxa çıxıb. Deyirlər, sirrini dörd kağıza yazıb, açarları da elə gizlədib ki, heç kim tapmasın. Sən içəri keçən kimi qapı çırpılıb bağlandı. Götür fənəri, axtar. Cəmi 20 gedişin var.</p>
+        <p id="ulduzlar"></p>
+        <p id="izah">1893-cü ildə bu qalanın sahibi bir gecədə yoxa çıxıb. Deyirlər, sirrini dörd kağıza yazıb, açarları da elə gizlədib ki, heç kim tapmasın. Sən içəri keçən kimi qapı çırpılıb bağlandı. Götür fənəri, axtar. Amma ehtiyatlı ol: qaranlıqda tək deyilsən.</p>
         <button id="basla">Oyuna başla</button>
       </div>
     </section>
@@ -69,7 +83,9 @@
       <div id="canta"></div>
       <span>Kağızlar</span>
       <div id="qeydler"></div>
-      <button id="terk" hidden>Oyundan çıx</button>
+      <button class="sade" id="ses">Səs: var</button>
+      <button class="sade" id="tam-ekran">Tam ekran</button>
+      <button class="sade" id="terk" hidden>Oyundan çıx</button>
     </footer>
   </main>
 
@@ -77,11 +93,11 @@
     <form method="dialog">
       <h2 id="kagiz-basliq"></h2>
       <p id="kagiz-metn"></p>
-      <input id="cavab" autocomplete="off" aria-label="Cavab">
-      <button id="kagiz-duyme"></button>
+      <div id="qifil"></div>
+      <button id="kagiz-duyme" value="aç"></button>
       <b id="kagiz-herf"></b>
     </form>
   </dialog>
-  <script src="oyun.js"></script>
+  <script type="module" src="oyun.js"></script>
 </body>
 </html>
