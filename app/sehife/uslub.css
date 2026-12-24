@@ -123,10 +123,10 @@ header, footer { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: ce
 #terk { margin-left: auto; padding: 8px 16px; border: 1px solid #5a4534; border-radius: 10px; }
 
 @media (max-width: 640px) {
-  #sehne { aspect-ratio: 4 / 5; }
-  .qapi { width: 21cqw; height: 42cqw; border-radius: 10.5cqw 10.5cqw 0 0; }
-  .lay { border-radius: 9.7cqw 9.7cqw 0 0; }
-  .lay img { width: 8cqw; }
+  #sehne { aspect-ratio: 1; }
+  .qapi { width: 15.5cqw; height: 32cqw; border-radius: 8cqw 8cqw 0 0; }
+  .lay { border-radius: 7.2cqw 7.2cqw 0 0; }
+  .lay img { width: 6.5cqw; }
   #sakin button { width: 21cqw; left: 13%; bottom: 4%; }
   #sakin img { max-height: 44cqw; }
   #soz { max-width: 46cqw; }
