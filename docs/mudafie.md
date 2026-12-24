@@ -8,12 +8,12 @@ Cavabları əzbərləməyin. Hər cavabdan sonra uyğun faylı açın və sətri
 
 | Vaxt | Kim | Nə edir | Nə deyir |
 |---|---|---|---|
-| 0:00 | Üzv 1 | `docker compose up` yazır, `/health` ünvanını açır | "Bir əmrlə tətbiq və baza qalxır, miqrasiyalar özü işləyir." |
-| 0:40 | Üzv 3 | `/docs` səhifəsində yeni oyun yaradır, `kec` ilə `{"hara": "Laboratoriya"}` göndərir | "Qonşu deyil, ona görə 409 və səbəb gəlir." |
-| 1:10 | Üzv 3 | README-dəki 7 gedişi edir | "Sonda status qazanıldı olur." |
-| 2:00 | Üzv 3 | yenə `kec` göndərir | "Bitmiş oyun hərəkət qəbul etmir." |
-| 2:15 | Üzv 2 | terminaldakı JSON logları göstərir | "Hər gediş və hər rədd oyun nömrəsi və ya ünvanla yazılır." |
-| 2:30 | Üzv 2 | Actions səhifəsində `main` budağının son yaşıl işini açır | "Lint, testlər, örtük, konteyner, Trivy və Semgrep." |
+| 0:00 | Nilufər | `docker compose up` yazır, `/health` ünvanını açır | "Bir əmrlə tətbiq və baza qalxır, miqrasiyalar özü işləyir." |
+| 0:40 | Sevinc | `/docs` səhifəsində yeni oyun yaradır, `kec` ilə `{"hara": "Laboratoriya"}` göndərir | "Qonşu deyil, ona görə 409 və səbəb gəlir." |
+| 1:10 | Sevinc | README-dəki 7 gedişi edir | "Sonda status qazanıldı olur." |
+| 2:00 | Sevinc | yenə `kec` göndərir | "Bitmiş oyun hərəkət qəbul etmir." |
+| 2:15 | Zenfira | terminaldakı JSON logları göstərir | "Hər gediş və hər rədd oyun nömrəsi və ya ünvanla yazılır." |
+| 2:30 | Zenfira | Actions səhifəsində `main` budağının son yaşıl işini açır | "Lint, testlər, örtük, konteyner, Trivy və Semgrep." |
 
 `/docs` səhifəsi internet istəyir. Açılmasa, hərəkətləri terminaldan göndərin (`1` yerinə birinci cavabdakı `id` yazılır):
 
@@ -24,7 +24,7 @@ curl -X POST http://localhost:8000/oyunlar/1/kec -H "Content-Type: application/j
 
 ## 2. Fərdi suallar
 
-### Üzv 1: xəritə modulu, Docker, README
+### Nilufər: xəritə modulu, Docker, README
 
 | Kod | Nə edir | Niyə buradadır | Giriş boş olsa | Test |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ curl -X POST http://localhost:8000/oyunlar/1/kec -H "Content-Type: application/j
 | `Dockerfile` | tətbiqi konteynerə yığır, `pip`-i silir, `nobody` istifadəçisi ilə işlədir | hər kompüterdə eyni işləsin | giriş almır | pipeline-da `konteyner` işi |
 | `docker-compose.yml` | bazanı, o hazır olandan sonra tətbiqi qaldırır | bir əmr kifayət etsin | giriş almır | pipeline-da `konteyner` işi |
 
-### Üzv 2: inventar modulu, pipeline, API testləri
+### Zenfira: inventar modulu, pipeline, API testləri
 
 | Kod | Nə edir | Niyə buradadır | Giriş boş olsa | Test |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ curl -X POST http://localhost:8000/oyunlar/1/kec -H "Content-Type: application/j
 | `.github/workflows/ci.yml` | lint, testlər, örtük, konteyner, Trivy, Semgrep | səhv kod `main`-ə düşməsin | giriş almır | hər PR-da özü işləyir |
 | `tests/integration/test_api.py` | oyunu HTTP ilə oynayır | cavab kodlarını (409, 404, 422) yoxlayır | `test_bos_melumat_422_qaytarir` | testin özüdür |
 
-### Üzv 3: oyun modulu, qaydalar, loglar
+### Sevinc: oyun modulu, qaydalar, loglar
 
 | Kod | Nə edir | Niyə buradadır | Giriş boş olsa | Test |
 |---|---|---|---|---|
