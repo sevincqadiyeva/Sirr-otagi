@@ -32,6 +32,7 @@ http://localhost:8000 səhifəsini açın və **Oyuna başla** basın:
 
 - otaq qaranlıqdır, siçan fənərdir: gəzdirin və şübhəli yerlərə basın
 - siçanı kənara aparanda otaq sürüşür
+- gizli kağızların ucu görünür, fənərlə axtarın
 - tapılan kağızlar aşağıda qalır; üç tapmaca onların köməyi ilə həll olunur
 - qıfılın çarxlarını siçanın təkəri və ya oxlarla fırladın
 - fənərin yağı azalır, otaqlardakı yağ şüşələrini götürün
