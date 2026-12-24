@@ -17,6 +17,7 @@ services:
 
   tetbiq:
     build: .
+    image: sirr-otagi
     environment:
       DATABASE_URL: postgresql+psycopg://sirr:sirr@baza:5432/sirr
     ports:
