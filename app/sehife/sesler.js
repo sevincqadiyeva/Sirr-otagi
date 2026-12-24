@@ -80,9 +80,11 @@ export function addim() {
   kuy(500, 120, 0.09, 0.25);
 }
 export function qapi() {
-  ton(170, 95, 0.5, 0.05, { tip: "sawtooth" });
-  ton(110, 210, 0.45, 0.05, { tip: "sawtooth", gecikme: 0.45 });
-  kuy(300, 60, 0.4, 0.5, { gecikme: 0.9 });
+  kuy(1600, 900, 0.05, 0.14, { tip: "bandpass" }); // qapının dəstəyi
+  ton(420, 300, 0.06, 0.04, { gecikme: 0.03 });
+  kuy(450, 140, 0.6, 0.06, { gecikme: 0.12 }); // qapı yavaşca hərəkət edir
+  ton(85, 45, 0.25, 0.08, { gecikme: 0.62 }); // və örtülür
+  kuy(250, 80, 0.2, 0.08, { gecikme: 0.62 });
 }
 export function acar() {
   [2100, 2800, 2450, 3300].forEach((t, i) => ton(t, t * 0.98, 0.35, 0.07, { gecikme: i * 0.07 }));
