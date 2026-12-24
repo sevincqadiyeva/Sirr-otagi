@@ -1,0 +1,29 @@
+services:
+  baza:
+    image: postgres:16
+    environment:
+      # Bu şifrə yalnız öz kompüterimizdə işləmək üçündür.
+      POSTGRES_USER: sirr
+      POSTGRES_PASSWORD: sirr
+      POSTGRES_DB: sirr
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - baza-melumati:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "sirr", "-h", "localhost"]
+      interval: 2s
+      retries: 15
+
+  tetbiq:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://sirr:sirr@baza:5432/sirr
+    ports:
+      - "8000:8000"
+    depends_on:
+      baza:
+        condition: service_healthy
+
+volumes:
+  baza-melumati:
