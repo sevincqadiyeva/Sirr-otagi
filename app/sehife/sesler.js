@@ -61,20 +61,20 @@ function fon() {
     const menbe = kontekst.createOscillator();
     const guc = kontekst.createGain();
     menbe.frequency.value = tezlik;
-    guc.gain.value = 0.035;
+    guc.gain.value = 0.014;
     menbe.connect(guc).connect(cixis);
     menbe.start();
   }
   const kulek = () => {
-    kuy(200, 600, 5, 0.03, { tip: "bandpass", yan: Math.random() - 0.5 });
+    kuy(200, 600, 5, 0.02, { tip: "bandpass", yan: Math.random() - 0.5 });
     setTimeout(kulek, 4000 + Math.random() * 5000);
   };
   kulek();
 }
 
 export function urek() {
-  ton(70, 38, 0.16, 0.7);
-  ton(62, 34, 0.18, 0.5, { gecikme: 0.22 });
+  ton(70, 38, 0.16, 0.35);
+  ton(62, 34, 0.18, 0.25, { gecikme: 0.22 });
 }
 export function addim() {
   kuy(500, 120, 0.09, 0.25);
@@ -98,32 +98,32 @@ export function maye() {
   [300, 420, 360, 520].forEach((t, i) => ton(t, t * 1.6, 0.1, 0.12, { gecikme: i * 0.08 }));
 }
 export function sehv() {
-  ton(140, 90, 0.4, 0.15, { tip: "square" });
+  ton(140, 90, 0.4, 0.07, { tip: "square" });
 }
 export function partlayis() {
-  kuy(1800, 50, 1.4, 0.9);
-  ton(90, 28, 1, 0.6);
+  kuy(1800, 50, 1.4, 0.3);
+  ton(90, 28, 1, 0.2);
 }
 export function ildirim() {
-  kuy(3000, 90, 0.4, 0.4);
-  kuy(220, 45, 3, 0.9, { gecikme: 0.3 });
+  kuy(3000, 90, 0.4, 0.2);
+  kuy(220, 45, 3, 0.5, { gecikme: 0.3 });
 }
 export function carx(duzdur) {
   if (duzdur) ton(950, 500, 0.09, 0.35, { tip: "square" }); // "çıq"
   kuy(3000, 1500, 0.03, 0.25, { tip: "highpass" }); // "tık"
 }
 export function kolgeGeldi(yan) {
-  ton(196, 185, 2.2, 0.08, { tip: "sawtooth", yan });
-  ton(208, 196, 2.2, 0.08, { tip: "sawtooth", yan });
-  kuy(900, 3000, 1.8, 0.12, { tip: "bandpass", yan });
+  ton(196, 185, 2.2, 0.04, { tip: "sawtooth", yan });
+  ton(208, 196, 2.2, 0.04, { tip: "sawtooth", yan });
+  kuy(900, 3000, 1.8, 0.07, { tip: "bandpass", yan });
 }
 export function kolgeQacdi(yan) {
-  kuy(3500, 300, 0.9, 0.3, { tip: "bandpass", yan });
-  ton(900, 120, 0.8, 0.12, { tip: "sawtooth", yan });
+  kuy(3500, 300, 0.9, 0.15, { tip: "bandpass", yan });
+  ton(900, 120, 0.8, 0.05, { tip: "sawtooth", yan });
 }
 export function hucum() {
-  [310, 330, 467].forEach((t) => ton(t, t * 0.4, 1, 0.2, { tip: "sawtooth" }));
-  kuy(2500, 100, 0.9, 0.7);
+  [310, 330, 467].forEach((t) => ton(t, t * 0.4, 1, 0.07, { tip: "sawtooth" }));
+  kuy(2500, 100, 0.9, 0.25);
 }
 export function qelebe() {
   [262, 330, 392, 523, 659].forEach((t, i) => ton(t, t, 1.4, 0.16, { tip: "triangle", gecikme: i * 0.16 }));
