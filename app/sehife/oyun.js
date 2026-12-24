@@ -289,6 +289,7 @@ function kagizOxu(ad) {
 function kagizTap(ad, metn) {
   if (!tapilanKagizlar.includes(ad)) tapilanKagizlar.push(ad);
   qeydleriGoster();
+  yerleriGoster();
   mesaj(metn);
   return kagizOxu(ad);
 }
@@ -394,7 +395,6 @@ function kolgeniTerpet() {
     if (kolgeyeQalan > 0) return;
     kolge = { yer: oyuncu > 50 ? 2 : 98, dozum: KOLGE_DOZUR };
     el("kolge").hidden = false;
-    ses.kolgeGeldi(oyuncu > 50 ? -0.8 : 0.8);
     mesaj("O nədir orada?! İşığı üstünə tutum!");
   }
   const teref = Math.sign(oyuncu - kolge.yer);
@@ -430,6 +430,7 @@ function kolgeHucumu() {
   if (calinan) {
     tapilanKagizlar = tapilanKagizlar.filter((ad) => ad !== calinan);
     qeydleriGoster();
+    yerleriGoster();
     sehvCavab(`Kölgə ${calinan} nömrəli kağızı apardı! Gərək təzədən tapım.`);
   } else {
     yag /= 2;
@@ -473,16 +474,28 @@ function qeydleriGoster() {
   el("qeydler").replaceChildren(...(duymeler.length ? duymeler : ["yoxdur"]));
 }
 
+// Otaqda görünməz düymə qoyur. Ölçülər 2000 x 600 olan şəkildəki kimidir.
+function yerQoy(ad, klik, x, y, en, hundurluk, ...ici) {
+  const d = duyme("", klik, ...ici);
+  d.ariaLabel = ad;
+  d.style = `left:${x / 20}%; top:${y / 6}%; width:${en / 20}%; height:${hundurluk / 6}%`;
+  return d;
+}
+
 function yerleriGoster() {
-  const yerler = otaqMelumati(oyun.otaq).yerler.map(([ad, x, y, en, hundurluk, is]) => {
+  const duymeler = [];
+  for (const [ad, x, y, en, hundurluk, is] of otaqMelumati(oyun.otaq).yerler) {
     const acarSoz = `${oyun.otaq} ${x}`; // yağ şüşəsinin hansı olduğunu bilmək üçün
-    if (is.yag && goturulenYaglar.includes(acarSoz)) return "";
-    const d = duyme("", () => hereket(() => yereBax(x + en / 2, acarSoz, is)), is.yag ? sekil("yag.svg") : "");
-    d.ariaLabel = ad;
-    d.style = `left:${x / 20}%; top:${y / 6}%; width:${en / 20}%; height:${hundurluk / 6}%`;
-    return d;
-  });
-  el("yerler").replaceChildren(...yerler);
+    if (is.yag && goturulenYaglar.includes(acarSoz)) continue;
+    const klik = () => hereket(() => yereBax(x + en / 2, acarSoz, is));
+    duymeler.push(yerQoy(ad, klik, x, y, en, hundurluk, is.yag ? sekil("yag.svg") : ""));
+    if (!is.uc || tapilanKagizlar.includes(is.kagiz)) continue;
+    const [ucX, ucY, bucaq] = is.uc;
+    const uc = yerQoy("Kağızın ucu", klik, ucX, ucY, 30, 22, sekil("kagiz.svg"));
+    uc.style.rotate = bucaq + "deg";
+    duymeler.push(uc);
+  }
+  el("yerler").replaceChildren(...duymeler);
 }
 
 function qapilariGoster() {

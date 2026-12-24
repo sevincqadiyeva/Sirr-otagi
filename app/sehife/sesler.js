@@ -112,11 +112,6 @@ export function carx(duzdur) {
   if (duzdur) ton(950, 500, 0.09, 0.35, { tip: "square" }); // "çıq"
   kuy(3000, 1500, 0.03, 0.25, { tip: "highpass" }); // "tık"
 }
-export function kolgeGeldi(yan) {
-  ton(196, 185, 2.2, 0.04, { tip: "sawtooth", yan });
-  ton(208, 196, 2.2, 0.04, { tip: "sawtooth", yan });
-  kuy(900, 3000, 1.8, 0.07, { tip: "bandpass", yan });
-}
 export function kolgeQacdi(yan) {
   kuy(3500, 300, 0.9, 0.15, { tip: "bandpass", yan });
   ton(900, 120, 0.8, 0.05, { tip: "sawtooth", yan });
