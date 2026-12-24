@@ -2,12 +2,11 @@
 
 Nilufər: xəritə, Docker, README. Zenfira: inventar, pipeline. Sevinc: oyun, ADR, C4.
 
-## Hissə A. Yoldaşlar öz payını yükləyir (eyni vaxtda ola bilər)
+## Hissə A. Yükləmək
 
-- Nilufər: [Nilufərin səhifəsi](UZV-1.md), oradakı addımlar (1 əmr, 3 PR).
-- Zenfira: [Zenfiranın səhifəsi](UZV-2.md), oradakı addımlar (1 əmr, 2 PR).
-
-Sonda [PR siyahısında](https://github.com/sevincqadiyeva/Sirr-otagi/pulls) 8 PR görünür.
+- Sevinc: PR #1, #2, #3, #4, #5 açıqdır. Skelet və Xəritəni Nilufərin əvəzinə yükləyib.
+- Zenfira: [öz səhifəsi](UZV-2.md) (1 əmr, 2 PR, 5 təsdiq).
+- Nilufər: [öz səhifəsi](UZV-1.md) (README, telefondan olar).
 
 ## Repo sahibi bir dəfə
 
@@ -29,7 +28,7 @@ Sıranı dəyişməyin. Növbəti PR yalnız əvvəlki qatılandan sonra. Hər P
 
 ### 1. ADR, C4 və ssenarilər
 
-Müəllif: **Sevinc**. Təsdiqləyir: **Nilufər**.
+Müəllif: **Sevinc**. Təsdiqləyir: **Zenfira**.
 
 [PR-ı aç](https://github.com/sevincqadiyeva/Sirr-otagi/pull/1)
 
@@ -37,9 +36,9 @@ Müəllif: **Sevinc**. Təsdiqləyir: **Nilufər**.
 
 ### 2. Skelet, baza və Docker
 
-Müəllif: **Nilufər**. Təsdiqləyir: **Zenfira**.
+Müəllif: **Sevinc** (Nilufərin əvəzinə). Təsdiqləyir: **Zenfira**.
 
-[PR-ı aç](https://github.com/sevincqadiyeva/Sirr-otagi/pulls?q=is%3Apr+head%3Anilufer-skelet)
+[PR-ı aç](https://github.com/sevincqadiyeva/Sirr-otagi/pull/4)
 
 ---
 
@@ -55,15 +54,15 @@ Müəllif: **Zenfira**. Təsdiqləyir: **Sevinc**.
 
 ### 4. Xəritə modulu
 
-Müəllif: **Nilufər**. Təsdiqləyir: **Sevinc**.
+Müəllif: **Sevinc** (Nilufərin əvəzinə). Təsdiqləyir: **Zenfira**.
 
-[PR-ı aç](https://github.com/sevincqadiyeva/Sirr-otagi/pulls?q=is%3Apr+head%3Anilufer-xerite)
+[PR-ı aç](https://github.com/sevincqadiyeva/Sirr-otagi/pull/5)
 
 ---
 
 ### 5. İnventar modulu
 
-Müəllif: **Zenfira**. Təsdiqləyir: **Nilufər**.
+Müəllif: **Zenfira**. Təsdiqləyir: **Sevinc**.
 
 [PR-ı aç](https://github.com/sevincqadiyeva/Sirr-otagi/pulls?q=is%3Apr+head%3Azenfira-inventar)
 
@@ -109,7 +108,7 @@ Sonra: [PR-ı aç](https://github.com/sevincqadiyeva/Sirr-otagi/compare/main...z
 
 ### 9. Strukturlu loglar
 
-Müəllif: **Sevinc**. Təsdiqləyir: **Nilufər**.
+Müəllif: **Sevinc**. Təsdiqləyir: **Zenfira**.
 
 **Sevinc** Codespace terminalına yazır (əvvəlki PR qatılandan sonra):
 
@@ -131,7 +130,7 @@ Müəllif: **Nilufər**. Təsdiqləyir: **Zenfira**.
 
 ### 11. Müdafiə hazırlığı
 
-Müəllif: **Sevinc**. Təsdiqləyir: **Nilufər**.
+Müəllif: **Sevinc**. Təsdiqləyir: **Zenfira**.
 
 [PR-ı aç](https://github.com/sevincqadiyeva/Sirr-otagi/pull/3)
 
