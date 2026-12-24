@@ -1,6 +1,6 @@
 # Sirr otağı
 
-Mətnli otaq oyunu. Oyunçu otaqları gəzir, açar götürür, qapı açır və 20 gedişə çıxışa çatmalıdır. Qrafika yoxdur, oyun HTTP API ilə oynanılır.
+Otaq oyunu. Oyunçu köhnə qalada otaqları gəzir, açar götürür, qapı açır və 20 gedişə çıxışa çatmalıdır. Oyun brauzerdə oynanılır, qaydaların hamısını server yoxlayır.
 
 ```
 Giriş --(açıq)-- Kitabxana --(mis açar)-- Laboratoriya --(qızıl açar)-- Çıxış
@@ -16,7 +16,8 @@ Yalnız Docker lazımdır:
 docker compose up --build
 ```
 
-- Oyun: http://localhost:8000/docs
+- Oyun: http://localhost:8000
+- HTTP API: http://localhost:8000/docs
 - Yoxlama: http://localhost:8000/health, cavab `{"status":"ok"}` olmalıdır
 
 Dayandırmaq üçün `Ctrl+C` basın. Oyunları da silmək üçün:
@@ -27,7 +28,15 @@ docker compose down --volumes
 
 ## Oynamaq
 
-http://localhost:8000/docs səhifəsində ünvanı açın, **Try it out**, sonra **Execute** basın. `id` yeni oyunun cavabında gəlir.
+http://localhost:8000 səhifəsini açın və **Oyuna başla** basın:
+
+- keçmək üçün qapıya, götürmək üçün açara basın
+- kilidli qapını açmaq üçün əvvəl çantadakı açara, sonra qapıya basın
+- məsləhət almaq üçün otaqdakı personaja basın
+
+### HTTP API ilə oynamaq
+
+Səhifə də bu ünvanları çağırır. http://localhost:8000/docs səhifəsində ünvanı açın, **Try it out**, sonra **Execute** basın. `id` yeni oyunun cavabında gəlir.
 
 | № | Ünvan | Göndərilən məlumat |
 |---|---|---|
@@ -79,6 +88,7 @@ Modul monolit: bir tətbiq, üç modul. Modullar bir-birini yalnız `interfeys.p
 | `app/xerite` | otaqlar və qapılar |
 | `app/inventar` | oyunçu və əşyalar |
 | `app/oyun` | gedişlər, HTTP API, 6 qayda (`qaydalar.py`) |
+| `app/sehife` | oyunun səhifəsi: HTML, CSS, JavaScript və şəkillər; qayda yoxdur |
 | `migrations` | baza miqrasiyaları |
 | `tests` | unit və inteqrasiya testləri |
 
