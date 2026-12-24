@@ -10,10 +10,24 @@ Cavabları əzbərləməyin. Hər cavabdan sonra uyğun faylı açın və sətri
 |---|---|---|---|
 | 0:00 | Nilufər | `docker compose up` yazır, `/health` ünvanını açır | "Bir əmrlə tətbiq və baza qalxır, miqrasiyalar özü işləyir." |
 | 0:40 | Sevinc | oyunu açır (`localhost:8000`), **Oyuna başla**, yuxarıdakı xəritədən **Laboratoriya** basır | "Qonşu deyil. Qaydanı səhifə yox, server yoxlayır: 409 və səbəb gəlir." |
-| 1:10 | Sevinc | oyunu 7 gedişə bitirir: Kitabxana, mis açar, qapını açmaq, Laboratoriya, qızıl açar, qapını açmaq, Çıxış | "Sonda status qazanıldı olur." |
+| 1:10 | Sevinc | oyunu 7 gedişə bitirir (aşağıdakı cədvəl) | "Sonda status qazanıldı olur." |
 | 2:00 | Sevinc | `/docs` səhifəsində həmin oyuna yenə `kec` göndərir | "Bitmiş oyun hərəkət qəbul etmir." |
 | 2:15 | Zenfira | terminaldakı JSON logları göstərir | "Hər gediş və hər rədd oyun nömrəsi və ya ünvanla yazılır." |
 | 2:30 | Zenfira | Actions səhifəsində `main` budağının son yaşıl işini açır | "Lint, testlər, örtük, konteyner, Trivy və Semgrep." |
+
+**Oyunun cavabları.** Demoda ipucu axtarmağa vaxt yoxdur, bu sıra ilə gedin:
+
+| № | Otaq | Nə etmək | Gediş |
+|---|---|---|---|
+| 1 | Giriş | sağdakı qapı | 1 |
+| 2 | Kitabxana | soldakı rəfdə, yuxarıdan ikinci mərtəbədə, sağ kənarda qara kitab → `534` | |
+| 3 | Kitabxana | mis açar | 2 |
+| 4 | Kitabxana | çantada mis açar → kilidli qapı, sonra yenə qapı | 3, 4 |
+| 5 | Laboratoriya | mayelər: sarı, bənövşəyi, qırmızı, mavi (narıncıya toxunmayın) | |
+| 6 | Laboratoriya | qızıl açar | 5 |
+| 7 | Laboratoriya | çantada qızıl açar → kilidli qapı → `sirr`, sonra yenə qapı | 6, 7 |
+
+Cavablar haradan gəlir: 5 mərtəbə, 3 uçan kitab, 4 şam. Kağız IV: limon 2, üzüm 4, qan 7, dəniz 9; lövhə: yüngüldən ağıra. Kağızların küncündəki hərflər: S, İ, R, R.
 
 `/docs` səhifəsi internet istəyir. Açılmasa, hərəkətləri terminaldan göndərin (`1` yerinə birinci cavabdakı `id` yazılır):
 
@@ -55,7 +69,7 @@ curl -X POST http://localhost:8000/oyunlar/1/kec -H "Content-Type: application/j
 | `yeni_status` | qayda 4 və 5: qələbə və limit | eyni | giriş həmişə bizim koddan gəlir, boş olmur | `test_4_1` ... `test_5_3` |
 | `davam_etdiyini_yoxla` | qayda 6: bitmiş oyun | eyni | boş status "davam edir" deyil, ona görə rədd edilir | `test_6_1` ... `test_6_4` |
 | `oyun/interfeys.py` | oyunu tapır, qaydanı yoxlayır, yazır, gedişi sayır | üç modulu birləşdirir | API boş mətni 422 ilə rədd edir | `test_oyun.py` |
-| `app/sehife/oyun.js` | hər kliki API sorğusuna çevirir, cavabı ekrana çəkir | oyunu düymələrlə oynamaq üçün; qayda yoxdur, hamısı serverdədir | giriş yazılmır, yalnız düymələr var | `test_sehife.py` səhifənin açıldığını yoxlayır |
+| `app/sehife/oyun.js` | gedişi API sorğusuna çevirir, cavabı ekrana çəkir; tapmacalar da buradadır | 6 qayda serverdədir; tapmaca yalnız açarı ekranda gizlədir, ona görə API ilə oynayanda yoxdur | boş şifrə yazılsa, heç nə olmur | `test_sehife.py` səhifənin açıldığını yoxlayır |
 | `loglar.py` | logu bir sətir JSON edir | loglarda axtarmaq asan olsun | əlavə məlumat yoxdursa, yalnız vaxt, səviyyə və mesaj yazılır | `test_loglar.py` |
 
 ## 3. Canlı dəyişiklik, 10 dəqiqə
